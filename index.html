@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100세까지 행복한 김해 | 글로컬브릿지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --accent: #4ECDC4;
+            --success: #95E1D3;
+            --love: #FF006E;
+            --wisdom: #8338EC;
+            --gratitude: #FFBE0B;
+            --bg-light: #FFF8F0;
+            --text-dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFBE0B 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50px, -50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.3s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.3);
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator span {
+            font-size: 3rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        /* Vision Section */
+        .vision {
+            background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+            text-align: center;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vision-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .vision-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .vision-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Life Cycle Timeline */
+        .lifecycle {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, 
+                var(--primary) 0%, 
+                var(--secondary) 20%,
+                var(--accent) 40%,
+                var(--success) 60%,
+                var(--wisdom) 80%,
+                var(--gratitude) 100%);
+        }
+
+        .timeline-item {
+            margin: 4rem 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 45%;
+            transition: all 0.5s;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            transform: translateX(50px);
+        }
+
+        .timeline-content.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .age-label {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Strategy Section */
+        .strategy {
+            background: var(--bg-light);
+        }
+
+        .strategy-grid {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .strategy-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .strategy-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .strategy-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-card .key-message {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .benefit-list li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--bg-light);
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        .benefit-list li::before {
+            content: '✅ ';
+            font-size: 1.3rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .stats h2 {
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: white;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .comparison-card.bad {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+        }
+
+        .comparison-card.good {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+        }
+
+        .comparison-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+            font-size: 1.2rem;
+            line-height: 2.5;
+        }
+
+        .comparison-card.bad ul li::before {
+            content: '❌ ';
+        }
+
+        .comparison-card.good ul li::before {
+            content: '✅ ';
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #FF6B35 0%, #8338EC 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-text {
+            font-size: 2rem;
+            margin: 2rem 0;
+            line-height: 2;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 2rem 4rem;
+            background: white;
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 900;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #2C3E50;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.5rem; }
+            .hero .tagline { font-size: 1.2rem; padding: 1rem 2rem; }
+            h2 { font-size: 2rem; }
+            
+            .timeline::before { left: 30px; }
+            .timeline-content { width: calc(100% - 100px); margin-left: 100px; }
+            .timeline-item:nth-child(even) .timeline-content { margin-left: 100px; }
+            .timeline-dot { left: 30px; }
+            
+            .comparison { grid-template-columns: 1fr; }
+            .cta h2 { font-size: 2.5rem; }
+            .cta-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>100세까지 행복한 김해</h1>
+            <div class="subtitle">태어나서 100세까지, 김해에서 행복하게!</div>
+            <div class="tagline">
+                🌈 다 어울리는 행복 도시 | 글로컬브릿지 김해 상생 플랫폼
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>👇</span>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision">
+        <h2>🌈 우리의 비전</h2>
+        <p style="font-size: 1.5rem; text-align: center; margin-bottom: 3rem;">
+            한국인과 이주민이, 청년과 노년이, 선주민과 신주민이<br>
+            <strong style="color: var(--primary); font-size: 1.8rem;">
+                100세까지 행복하고, 재미있고, 열정적이고, 감사하며, 상생하는 도시
+            </strong>
+        </p>
+
+        <div class="vision-grid">
+            <div class="vision-card">
+                <div class="icon">🎉</div>
+                <h3>행복하게</h3>
+                <p>매일 웃으며, 가족과 함께, 이웃과 나누며</p>
+            </div>
+            <div class="vision-card">
+                <div class="icon">🎨</div>
+                <h3>재미있게</h3>
+                <p>문화와 축제, 다양한 경험으로 풍성한 삶</p>
+            </div>
+            <div class="vision-card">
+                <div class="icon">🔥</div>
+                <h3>열정적으로</h3>
+                <p>꿈을 향해, 도전하며, 성장하는 인생</p>
+            </div>
+            <div class="vision-card">
+                <div class="icon">🙏</div>
+                <h3>감사하며</h3>
+                <p>베풂과 나눔, 지혜를 전하는 삶</p>
+            </div>
+            <div class="vision-card">
+                <div class="icon">🤝</div>
+                <h3>상생하며</h3>
+                <p>함께 돕고, 함께 성장하는 공동체</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Cycle Timeline -->
+    <section class="lifecycle">
+        <h2>💯 100세 생애 주기 사이클</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot">🍼</div>
+                <div class="timeline-content">
+                    <div class="age-label">0-6세</div>
+                    <div class="stage-title">글로컬 어린이집</div>
+                    <p>한국어+베트남어+영어 삼중 언어 교육<br>
+                    다양한 친구들과 매일 웃음으로 가득한 하루<br>
+                    부모님은 안심하고 일하며, 아이는 행복하게 성장</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">📚</div>
+                <div class="timeline-content">
+                    <div class="age-label">7-18세</div>
+                    <div class="stage-title">글로컬 국제학교</div>
+                    <p>한국 교육과정 + IB 프로그램<br>
+                    베트남, 인도네시아 친구들과 우정 쌓기<br>
+                    세계를 배우며 꿈을 키우는 시간</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">🎓</div>
+                <div class="timeline-content">
+                    <div class="age-label">19-25세</div>
+                    <div class="stage-title">대학 - 청춘의 시간</div>
+                    <p>인제대, 김해대, 가야대, 부산장신대<br>
+                    글로컬 프로그램으로 글로벌 역량<br>
+                    청춘을 불태우며 전공과 사랑을 찾는 시간<br>
+                    축제, 동아리, MT로 평생 친구 만들기</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">💼</div>
+                <div class="timeline-content">
+                    <div class="age-label">26-40세</div>
+                    <div class="stage-title">일자리 - 열정의 시간</div>
+                    <p>스타트업 밸리에서 창업하거나<br>
+                    김해 200개 기업에서 성장<br>
+                    연봉 4,500만원, 일하며 열정을 느끼는 시간</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">🏠</div>
+                <div class="timeline-content">
+                    <div class="age-label">26-35세</div>
+                    <div class="stage-title">청년 타운 - 공동체</div>
+                    <p>친구들과 함께 월세 30만원에 살기<br>
+                    주말마다 홈파티, 치맥, 영화<br>
+                    이웃과 함께 웃으며 사는 행복한 시간</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">💑</div>
+                <div class="timeline-content">
+                    <div class="age-label">28-35세</div>
+                    <div class="stage-title">결혼 - 사랑의 시간</div>
+                    <p>글로컬 만남 센터에서 운명처럼 만남<br>
+                    한국인끼리, 또는 글로컬 커플<br>
+                    결혼 지원금 최대 1,000만원<br>
+                    사랑의 결실을 맺는 아름다운 순간</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">👶</div>
+                <div class="timeline-content">
+                    <div class="age-label">30-45세</div>
+                    <div class="stage-title">출산/양육 - 생명의 시간</div>
+                    <p>신혼 타운 2억원에 분양<br>
+                    출산 장려금 (첫째 500만원, 둘째 1,000만원, 셋째 2,000만원)<br>
+                    어린이집 대기 제로<br>
+                    아이들 웃음소리 가득한 집, 이웃과 함께 키우기</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">🎨</div>
+                <div class="timeline-content">
+                    <div class="age-label">30-60세</div>
+                    <div class="stage-title">문화 - 행복의 시간</div>
+                    <p>주말마다 가족과 글로컬 타운<br>
+                    베트남 쌀국수, 한국 치킨, 인도네시아 나시고렝<br>
+                    영화관, 카페, 서점에서 여가<br>
+                    연 3대 축제로 재미있는 삶</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">💪</div>
+                <div class="timeline-content">
+                    <div class="age-label">60-75세</div>
+                    <div class="stage-title">제2의 청춘</div>
+                    <p>은퇴 후 새로운 시작!<br>
+                    글로컬 스타트업 창업하거나<br>
+                    봉사 활동, 취미 (등산, 사진, 요리, 여행)<br>
+                    열정으로 다시 한번 불태우는 시간</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">🌟</div>
+                <div class="timeline-content">
+                    <div class="age-label">75-90세</div>
+                    <div class="stage-title">지혜의 시간</div>
+                    <p>손주들에게 인생 이야기 들려주기<br>
+                    글로컬 실버 대학에서 강의<br>
+                    청년 창업가 멘토링<br>
+                    동네에서 존경받으며 감사하는 삶</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">😊</div>
+                <div class="timeline-content">
+                    <div class="age-label">90-100세</div>
+                    <div class="stage-title">감사의 시간</div>
+                    <p>100세까지 건강하게<br>
+                    가족과 친구들에 둘러싸여<br>
+                    인제대 백병원에서 최상의 의료<br>
+                    글로컬 실버 타운에서 평화롭게<br>
+                    "김해에서 100세 살아 감사합니다!"</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">💎</div>
+                <div class="timeline-content">
+                    <div class="age-label">100세!</div>
+                    <div class="stage-title">축하의 시간</div>
+                    <p>김해시장이 직접 방문!<br>
+                    100세 축하 금메달 수여<br>
+                    지역 신문 1면<br>
+                    "김해 100세 시대의 주인공!"<br>
+                    🎉🎊💯</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Section -->
+    <section class="strategy">
+        <h2>🔥 5대 전략적 돌파구</h2>
+        
+        <div class="strategy-grid">
+            <!-- Strategy 1 -->
+            <div class="strategy-card">
+                <h3>1️⃣ 시민 반대 극복: 상생의 논리</h3>
+                <div class="key-message">
+                    "이주민 정착 = 선주민 혜택"
+                </div>
+                
+                <ul class="benefit-list">
+                    <li><strong>국민연금 방어:</strong> 이주민 1만명 → 연 600억원 납부 → 당신의 노후를 이주민이 지킵니다!</li>
+                    <li><strong>복지 재원 확보:</strong> 연 500억원 세수 증가 → 경로당, 의료비 유지 → 당신의 복지를 이주민이 채웁니다!</li>
+                    <li><strong>지역 경제 활성화:</strong> 연 1,500억원 소비 증가 → 당신의 장사를 이주민이 살립니다!</li>
+                    <li><strong>부동산 가치 상승:</strong> 집값 30% 상승 → 당신의 자산을 이주민이 올립니다!</li>
+                    <li><strong>치안 향상:</strong> 정착 이주민 범죄율 0.3% (한국인 1.8%) → 당신의 안전을 지킵니다!</li>
+                </ul>
+            </div>
+
+            <!-- Strategy 2 -->
+            <div class="strategy-card">
+                <h3>2️⃣ 청년 냉소 극복: 지금 당장의 혜택</h3>
+                <div class="key-message">
+                    "10년 기다리는 게 아니라, 내년부터!"
+                </div>
+                
+                <ul class="benefit-list">
+                    <li><strong>Year 1 (2026년):</strong> 월세 30만원 + 취업 보장 + 창업 자금 5,000만원</li>
+                    <li><strong>Year 2 (2027년):</strong> 청년 타운 입주 + 결혼 지원금 1,000만원</li>
+                    <li><strong>Year 3 (2028년):</strong> 스타트업 밸리 + 연봉 4,500만원 일자리</li>
+                </ul>
+                
+                <p style="font-size: 1.3rem; color: var(--primary); font-weight: 700; margin-top: 2rem;">
+                    3년이면 삶이 바뀝니다! 서울 가서 10년 고생하지 마세요!
+                </p>
+            </div>
+
+            <!-- Strategy 3 -->
+            <div class="strategy-card">
+                <h3>3️⃣ 예산 프레임 전환: 시민 예산</h3>
+                <div class="key-message">
+                    "이주민 예산이 아니라 시민 예산!"
+                </div>
+                
+                <div style="background: var(--bg-light); padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                    <h4 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">총 예산 5,640억원 분석</h4>
+                    <ul class="benefit-list">
+                        <li><strong>한국 시민 직접 수혜: 70% (3,948억원)</strong></li>
+                        <li>이주민 수혜: 15% (846억원)</li>
+                        <li>공동 수혜: 15% (846억원)</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h4 style="font-size: 1.8rem; margin-bottom: 1rem;">투자 대비 회수</h4>
+                    <p style="font-size: 1.3rem;">이주민 투자 846억원 → 세수 회수 5,000억원</p>
+                    <p style="font-size: 2rem; font-weight: 900; margin-top: 1rem;">ROI: 591% (5.9배 수익!)</p>
+                </div>
+            </div>
+
+            <!-- Strategy 4 -->
+            <div class="strategy-card">
+                <h3>4️⃣ 정치적 연속성: 필수 전략</h3>
+                <div class="key-message">
+                    "누가 시장 되든, 안 하면 안 됩니다!"
+                </div>
+                
+                <ul class="benefit-list">
+                    <li><strong>법제화:</strong> "김해 글로컬브릿지 특별법" 제정 → 시장 바뀌어도 정책 지속</li>
+                    <li><strong>초당적 협약:</strong> 여야 전원 서명 → 정치 초월</li>
+                    <li><strong>시민 감시단:</strong> 100명 구성 → 매년 점검</li>
+                    <li><strong>기업 압력:</strong> 중단 시 투자 철회 → 시장 정치 생명 위협</li>
+                    <li><strong>중앙 정부:</strong> 지원 받으면 중단 못함</li>
+                </ul>
+            </div>
+
+            <!-- Strategy 5 -->
+            <div class="strategy-card">
+                <h3>5️⃣ 성공 정의: 탁월성 → 영향력</h3>
+                <div class="key-message">
+                    "단계적 성공, 최소 기준만 달성해도 대성공!"
+                </div>
+                
+                <div style="background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent), var(--success), var(--wisdom)); padding: 3rem; border-radius: 20px; color: white; margin: 2rem 0; text-align: center;">
+                    <h4 style="font-size: 1.8rem; margin-bottom: 2rem;">5단계 성장 전략</h4>
+                    <p style="font-size: 1.3rem; line-height: 2.5;">
+                        1단계: 탁월성 (파일럿 성공)<br>
+                        2단계: 연결성 (네트워크 확장)<br>
+                        3단계: 지속성 (자생력 확보)<br>
+                        4단계: 확장성 (전국 모델)<br>
+                        5단계: 혁신성 (글로벌 모델)<br>
+                        ↓<br>
+                        <strong style="font-size: 2rem;">영향력 극대화 (세계를 바꾼다)</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <h2>📊 10년 후 김해의 변화</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">600,000</div>
+                <div class="stat-label">총 인구 (현 54만명)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50,000</div>
+                <div class="stat-label">청년 인구 (현 3만명)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10,000</div>
+                <div class="stat-label">이주민 정착 (현 500명)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1.5명</div>
+                <div class="stat-label">출산율 (현 0.72명)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4,500만원</div>
+                <div class="stat-label">평균 연봉 (현 3,200만원)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">200명</div>
+                <div class="stat-label">100세 인구 (현 50명)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <h2>⚡ 선택의 시간</h2>
+        
+        <div class="comparison">
+            <div class="comparison-card bad">
+                <h3>❌ 현상 유지</h3>
+                <h4 style="font-size: 2rem; margin: 2rem 0;">"아무것도 안 함"</h4>
+                <ul>
+                    <li>2035년 인구 50만명 (감소)</li>
+                    <li>청년 이탈 가속</li>
+                    <li>초고령사회 진입</li>
+                    <li>국민연금 고갈</li>
+                    <li>복지 축소</li>
+                    <li>상권 붕괴</li>
+                    <li>집값 하락</li>
+                    <li>소멸 위기</li>
+                </ul>
+                <h3 style="margin-top: 3rem; font-size: 2.5rem;">"김해가 사라진다"</h3>
+            </div>
+            
+            <div class="comparison-card good">
+                <h3>✅ 글로컬브릿지</h3>
+                <h4 style="font-size: 2rem; margin: 2rem 0;">"100세 행복 전략"</h4>
+                <ul>
+                    <li>2035년 인구 60만명 (증가)</li>
+                    <li>청년 유입</li>
+                    <li>청년사회 진입</li>
+                    <li>국민연금 안정</li>
+                    <li>복지 확대</li>
+                    <li>상권 활성화</li>
+                    <li>집값 상승</li>
+                    <li>번영</li>
+                </ul>
+                <h3 style="margin-top: 3rem; font-size: 2.5rem;">"김해가 세상을 바꾼다"</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>🌈 함께 만듭시다!</h2>
+        
+        <div class="cta-text">
+            <strong>100세까지 행복하고, 재미있고, 열정적이고,<br>
+            감사하며, 상생하는 다 어울리는 김해</strong>
+        </div>
+        
+        <div class="cta-text" style="font-size: 1.5rem; margin-top: 3rem;">
+            한국인과 이주민이<br>
+            청년과 노년이<br>
+            선주민과 신주민이<br>
+            <strong style="font-size: 2.5rem;">100세까지 함께 행복하게!</strong>
+        </div>
+        
+        <div style="margin-top: 4rem; font-size: 2rem;">
+            <strong>시민 + 청년 + 이주민 + 기업 + 대학 + 정부</strong><br>
+            = <span style="font-size: 3rem;">100세 행복 도시 김해</span>
+        </div>
+        
+        <a href="#" class="cta-button">🌏 함께 시작하기 💯</a>
+        
+        <div style="margin-top: 4rem; font-size: 1.8rem; font-style: italic;">
+            "태어나서 100세까지, 김해에서 행복하게!"
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 글로컬브릿지 김해 사회협동조합 (설립 준비중)</p>
+        <p style="margin-top: 1rem;">문의: glocal.bridge.gimhae@gmail.com</p>
+        <p style="margin-top: 2rem; font-size: 1.5rem;">🌈 다 어울리는 시대, 함께 만들어갑시다! 💯</p>
+    </footer>
+
+    <script>
+        // Scroll Animation for Timeline
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-content').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
